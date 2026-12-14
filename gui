@@ -13,27 +13,18 @@ app.title("City Hall")
 
 # entries for the City Hall data
 Lights_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Lights")
-speed_entry = ccgui.CTkEntry(app, placeholder_text="Windmill Speed")
-heading_entry = ccgui.CTkEntry(app, placeholder_text="Windmill Heading")
 
 # pack and place the entries in the GUI
 Lights_entry.pack(pady=10)
-speed_entry.pack(pady=10)
-heading_entry.pack(pady=10)
-
 
 #send payload function (for the button)
 def send_payload():
     # get the values from the entries
     Lights = Lights_entry.get()
-    speed = speed_entry.get()
-    heading = heading_entry.get()
 
     # create the payload
     payload = {"name": "City Hall", 
-               "speed": speed, 
                "Lights": Lights,
-               "heading": heading,
                "status": "Connected"}
 
     # post to the server (the payload)
