@@ -11,13 +11,13 @@ SERVER = "http://10.135.4.13:5000"
 app = ccgui.CTk()
 app.title("City Hall")
 
-# entries for the windmill data
-direction_entry = ccgui.CTkEntry(app, placeholder_text="Windmill Direction")
+# entries for the City Hall data
+Lights_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Lights")
 speed_entry = ccgui.CTkEntry(app, placeholder_text="Windmill Speed")
 heading_entry = ccgui.CTkEntry(app, placeholder_text="Windmill Heading")
 
 # pack and place the entries in the GUI
-direction_entry.pack(pady=10)
+Lights_entry.pack(pady=10)
 speed_entry.pack(pady=10)
 heading_entry.pack(pady=10)
 
@@ -25,14 +25,14 @@ heading_entry.pack(pady=10)
 #send payload function (for the button)
 def send_payload():
     # get the values from the entries
-    direction = direction_entry.get()
+    Lights = Lights_entry.get()
     speed = speed_entry.get()
     heading = heading_entry.get()
 
     # create the payload
     payload = {"name": "City Hall", 
                "speed": speed, 
-               "direction": direction,
+               "Lights": Lights,
                "heading": heading,
                "status": "Connected"}
 
@@ -43,7 +43,7 @@ def send_payload():
     print("Data sent to server: \n\n", payload)
           
 # button to send the payload to the server
-update_button = ccgui.CTkButton(app, text="Update Windmill Data", command=send_payload)
+update_button = ccgui.CTkButton(app, text="Update City Hall Data", command=send_payload)
 update_button.pack(pady=10)
 
 # mainloop()
