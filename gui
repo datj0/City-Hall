@@ -12,7 +12,7 @@ app = ccgui.CTk()
 app.title("City Hall")
 
 # entries for the City Hall data
-Lights_entry = ccgui.CTkEntry(app, placeholder_text="CityHall Lights")
+Lights_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Lights")
 
 # pack and place the entries in the GUI
 Lights_entry.pack(pady=10)
