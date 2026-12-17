@@ -10,21 +10,30 @@ SERVER = "http://10.135.3.160:5550/post"
 # create the GUI
 app = ccgui.CTk()
 app.title("City Hall")
+app.geometry("500x500")
 
 # entries for the City Hall data
 Lights_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Lights")
+Alarms_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Alarms")
+Electricity_entry = ccgui.CTkEntry(app, placeholder_text="City Hall Electricity")
 
 # pack and place the entries in the GUI
 Lights_entry.pack(pady=10)
+Alarms_entry.pack(pady=10)
+Electricity_entry.pack(pady=10)
 
 #send payload function (for the button)
 def send_payload():
     # get the values from the entries
     Lights = Lights_entry.get()
+    Alarms = Alarms_entry.get()
+    Electricity = Electricity_entry.get()
 
     # create the payload
     payload = {"name": "City Hall", 
                "Lights": Lights,
+               "Alarms": Alarms,
+               "Electricity": Electricity,
                "status": "Connected"}
 
     # post to the server (the payload)
